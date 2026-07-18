@@ -15,4 +15,6 @@ public interface FeedbackRepository extends JpaRepository<Feedback, Long> {
     List<Feedback> findByRecordedByEmailOrderByCreatedAtDesc(String email);
 
     Optional<Feedback> findByIdAndRecordedByEmail(Long id, String email);
+
+    long countByRecordedByEmail(String email);
 }

@@ -18,4 +18,6 @@ public interface VillageRepository extends JpaRepository<Village, Long> {
     List<Village> findByTerritoryAssignedOfficersEmailOrderByCreatedAtDesc(String email);
 
     boolean existsByIdAndTerritoryAssignedOfficersEmail(Long id, String email);
+
+    long countByTerritoryAssignedOfficersEmail(String email);
 }

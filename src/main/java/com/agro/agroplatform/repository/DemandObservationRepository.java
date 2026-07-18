@@ -15,4 +15,6 @@ public interface DemandObservationRepository extends JpaRepository<DemandObserva
     List<DemandObservation> findByRecordedByEmailOrderByCreatedAtDesc(String email);
 
     Optional<DemandObservation> findByIdAndRecordedByEmail(Long id, String email);
+
+    long countByRecordedByEmail(String email);
 }

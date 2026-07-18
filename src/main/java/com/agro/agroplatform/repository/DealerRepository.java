@@ -17,4 +17,6 @@ public interface DealerRepository extends JpaRepository<Dealer, Long> {
     List<Dealer> findByCreatedByEmailOrderByCreatedAtDesc(String email);
 
     Optional<Dealer> findByIdAndCreatedByEmail(Long id, String email);
+
+    long countByCreatedByEmail(String email);
 }

@@ -18,4 +18,8 @@ public interface VisitRepository extends JpaRepository<Visit, Long> {
     Optional<Visit> findByIdAndVisitedByEmail(Long id, String email);
 
     List<Visit> findByVisitedByEmailAndVisitDateOrderByCreatedAtDesc(String email, LocalDate visitDate);
+
+    long countByVisitedByEmail(String email);
+
+    long countByVisitedByEmailAndVisitDate(String email, LocalDate visitDate);
 }

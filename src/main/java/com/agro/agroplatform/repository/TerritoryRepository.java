@@ -14,4 +14,6 @@ public interface TerritoryRepository extends JpaRepository<Territory, Long> {
     List<Territory> findAllByOrderByCreatedAtDesc();
 
     List<Territory> findByAssignedOfficersEmailOrderByCreatedAtDesc(String email);
+
+    long countByAssignedOfficersEmail(String email);
 }

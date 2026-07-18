@@ -17,4 +17,6 @@ public interface FarmerRepository extends JpaRepository<Farmer, Long> {
     List<Farmer> findByCreatedByEmailOrderByCreatedAtDesc(String email);
 
     Optional<Farmer> findByIdAndCreatedByEmail(Long id, String email);
+
+    long countByCreatedByEmail(String email);
 }

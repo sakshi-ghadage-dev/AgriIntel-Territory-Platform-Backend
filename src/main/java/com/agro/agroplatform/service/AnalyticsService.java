@@ -1,4 +1,10 @@
 package com.agro.agroplatform.service;
 
-public class AnalyticsService {
+import com.agro.agroplatform.dto.response.AnalyticsResponse;
+
+public interface AnalyticsService {
+
+    AnalyticsResponse getAdminDashboard();
+
+    AnalyticsResponse getOfficerDashboard(String officerEmail);
 }

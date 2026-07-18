@@ -23,4 +23,8 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     Optional<User> findByIdAndRole(Long id, Role role);
 
+    long countByRole(Role role);
+
+    long countByRoleAndActive(Role role, boolean active);
+
 }

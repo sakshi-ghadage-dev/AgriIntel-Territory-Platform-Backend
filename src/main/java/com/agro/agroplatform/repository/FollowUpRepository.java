@@ -24,4 +24,10 @@ public interface FollowUpRepository extends JpaRepository<FollowUp, Long> {
     );
 
     Optional<FollowUp> findByIdAndAssignedToEmail(Long id, String email);
+
+    long countByStatus(String status);
+
+    long countByAssignedToEmailAndStatus(String email, String status);
+
+    long countByAssignedToEmailAndDueDateBeforeAndStatusNot(String email, LocalDate dueDate, String status);
 }

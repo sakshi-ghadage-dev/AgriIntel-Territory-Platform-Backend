@@ -15,4 +15,6 @@ public interface CompetitorObservationRepository extends JpaRepository<Competito
     List<CompetitorObservation> findByRecordedByEmailOrderByCreatedAtDesc(String email);
 
     Optional<CompetitorObservation> findByIdAndRecordedByEmail(Long id, String email);
+
+    long countByRecordedByEmail(String email);
 }
