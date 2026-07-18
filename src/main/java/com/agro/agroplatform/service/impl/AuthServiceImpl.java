@@ -4,6 +4,7 @@ import com.agro.agroplatform.dto.request.LoginRequest;
 import com.agro.agroplatform.dto.request.RegisterRequest;
 import com.agro.agroplatform.dto.response.AuthResponse;
 import com.agro.agroplatform.entity.User;
+import com.agro.agroplatform.exception.UnauthorizedException;
 import com.agro.agroplatform.repository.UserRepository;
 import com.agro.agroplatform.security.JwtUtil;
 import com.agro.agroplatform.service.AuthService;
@@ -62,15 +63,19 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public AuthResponse login(LoginRequest request) {
 
+        User user = userRepository.findByEmail(request.getEmail())
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        if (!user.isActive()) {
+            throw new UnauthorizedException("Account is deactivated.");
+        }
+
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
                         request.getEmail(),
                         request.getPassword()
                 )
         );
-
-        User user = userRepository.findByEmail(request.getEmail())
-                .orElseThrow(() -> new RuntimeException("User not found"));
 
         String token = jwtUtil.generateToken(user.getEmail());
 
